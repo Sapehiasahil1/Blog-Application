@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Post</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            color: #000;
+            padding: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #000;
+            font-size: 1rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #000;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        select[multiple] {
+            height: 100px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<a href="/home" class="back-link">← Back to Home</a>
+
+<h2>Create New Post</h2>
+
+<form th:action="@{/post}" method="post" th:object="${post}">
+    <label for="title">Title</label>
+    <input type="text" th:field="*{title}" id="title" placeholder="Enter title" required/>
+
+    <label for="excerpt">Excerpt</label>
+    <input type="text" th:field="*{excerpt}" id="excerpt" placeholder="Enter short excerpt" required/>
+
+    <label for="content">Content</label>
+    <textarea th:field="*{content}" id="content" rows="5" placeholder="Write your content here..." required></textarea>
+
+    <label for="author">Author</label>
+    <input type="text" th:field="*{author}" id="author" placeholder="Author name" required/>
+
+    <label for="tags">Select Tags</label>
+    <select name="tagIds" id="tags" multiple>
+        <option th:each="tag : ${tags}" th:value="${tag.id}" th:text="${tag.name}"></option>
+    </select>
+
+    <button type="submit">Publish Post</button>
+</form>
+
+</body>
+</html>
