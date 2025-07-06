@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${post.title}">Post Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            color: #000;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: black;
+            font-size: 1rem;
+        }
+
+        .post-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .meta {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid black;
+            padding: 5px 10px;
+            margin: 4px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .content {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a th:href="@{/posts}" class="back-btn">← Back to All Posts</a>
+
+    <div class="post-title" th:text="${post.title}">Post Title</div>
+
+    <div class="meta">
+        Author: <strong th:text="${post.author}">Author</strong> ·
+        Published At: <span th:text="${#dates.format(post.publishedAt, 'dd MMM yyyy')}">01 Jan 2024</span>
+    </div>
+
+    <div class="tags">
+        <span class="tag" th:each="tag : ${post.tags}" th:text="${tag.name}">Tag</span>
+    </div>
+
+    <div class="content" th:text="${post.content}">
+        Full post content goes here...
+    </div>
+</div>
+
+</body>
+</html>

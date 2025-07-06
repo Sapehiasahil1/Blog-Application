@@ -39,4 +39,13 @@ public class PostService {
 
         return postRepository.save(post);
     }
+
+    public Post getPostById(int postId) {
+        return postRepository.findById(postId)
+                .orElseThrow(() -> new RuntimeException("Post not found with id " + postId));
+    }
+
+    public void deletePost(int postId) {
+        postRepository.deleteById(postId);
+    }
 }

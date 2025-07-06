@@ -7,15 +7,12 @@ import com.example.BlogApplicationProject.service.TagService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
+@RequestMapping("/posts")
 public class PostController {
 
     private final PostService postService;
@@ -27,7 +24,7 @@ public class PostController {
         this.tagService = tagService;
     }
 
-    @GetMapping("/home")
+    @GetMapping
     public String homePage(Model model) {
         List<Post> posts = postService.getAllPosts();
 
@@ -39,21 +36,35 @@ public class PostController {
     @GetMapping("/create-post")
     public String showCreatePostPage(Model model) {
         Post post = new Post();
-        List<Integer> tagIds = new ArrayList<>();
         List<Tag> tags = tagService.getAllTags();
 
         model.addAttribute("post", post);
-        model.addAttribute("tagIds", tagIds);
         model.addAttribute("tags", tags);
 
         return "create-post";
     }
 
-    @PostMapping("/post")
+    @PostMapping
     public String createPost(@ModelAttribute("post") Post post,
                              @RequestParam("tagIds") List<Integer> tagIds) {
         postService.addPost(post, tagIds);
 
-        return "redirect:/home";
+        return "redirect:/posts";
+    }
+
+    @GetMapping("/{postId}")
+    public String showDetailPostPage(Model model, @PathVariable int postId) {
+        Post post = postService.getPostById(postId);
+
+        model.addAttribute("post", post);
+
+        return "post-detail";
+    }
+
+    @GetMapping("/post-delete/{postId}")
+    public String deletePost(Model model, @PathVariable int postId) {
+        postService.deletePost(postId);
+
+        return "redirect:/posts";
     }
 }

@@ -126,7 +126,7 @@
 
 <div class="header">
     <h1>Blog Explorer</h1>
-    <a th:href="@{/create-post}" class="btn">Create Post</a>
+    <a th:href="@{/posts/create-post}" class="btn">Create Post</a>
 </div>
 
 <div class="post-grid">
@@ -151,6 +151,14 @@
             <div class="tags">
                 <span th:each="tag : ${post.tags}" th:text="${tag.name}" class="tag">Tag</span>
             </div>
+        </div>
+
+        <div class="buttons">
+            <a th:href="@{'/posts/' + ${post.id}}" class="btn">Read More</a>
+            <form th:action="@{'/posts/post-delete/' + ${post.id}}" method="get">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
         </div>
     </div>
 </div>
