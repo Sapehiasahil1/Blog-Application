@@ -72,6 +72,90 @@
             line-height: 1.6;
             margin-bottom: 30px;
         }
+
+        .comments-section {
+            margin-top: 40px;
+        }
+
+        .comments-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .comment {
+            border: 1px solid #000;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .comment-meta {
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .comment-text {
+            font-size: 1rem;
+        }
+
+        .comment-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-actions a,
+        .comment-actions form button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #000;
+        }
+
+        .add-comment-form {
+            margin-top: 40px;
+            border: 1px solid #000;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .add-comment-form label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .add-comment-form input[type="text"],
+        .add-comment-form input[type="email"],
+        .add-comment-form textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #000;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .add-comment-form textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .add-comment-form button {
+            border: 1px solid #000;
+            padding: 8px 16px;
+            font-size: 1rem;
+            background: #000;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
     </style>
 </head>
 <body>
@@ -102,6 +186,34 @@
 
     <div class="content" th:text="${post.content}">
         Full post content goes here...
+    </div>
+
+    <div class="comments-section">
+        <h3>Comments (<span th:text="${#lists.size(post.comments)}">0</span>)</h3>
+
+        <div th:each="comment : ${post.comments}" class="comment">
+            <div class="comment-meta">
+                <strong th:text="${comment.name}">Name</strong> ·
+                <span th:text="${#dates.format(comment.createdAt, 'dd MMM yyyy HH:mm')}">Date</span>
+            </div>
+            <div class="comment-text" th:text="${comment.comment}">Comment</div>
+        </div>
+    </div>
+
+    <div class="add-comment-form">
+        <h3>Add a Comment</h3>
+        <form th:action="@{'/posts/'+${post.id} + '/add-comment'}" method="post" th:object="${coment}">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" th:field="${coment.name}" required>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email" th:field="${coment.email}" required>
+
+            <label for="comment">Your Comment</label>
+            <textarea id="comment" th:field="${coment.comment}" required></textarea>
+
+            <button type="submit">Submit Comment</button>
+        </form>
     </div>
 </div>
 

@@ -1,5 +1,6 @@
 package com.example.BlogApplicationProject.controller;
 
+import com.example.BlogApplicationProject.entity.Comment;
 import com.example.BlogApplicationProject.entity.Post;
 import com.example.BlogApplicationProject.entity.Tag;
 import com.example.BlogApplicationProject.service.PostService;
@@ -57,6 +58,7 @@ public class PostController {
         Post post = postService.getPostById(postId);
 
         model.addAttribute("post", post);
+        model.addAttribute("coment",new Comment());
 
         return "post-detail";
     }
