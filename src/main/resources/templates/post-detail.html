@@ -17,12 +17,30 @@
             margin: 0 auto;
         }
 
-        .back-btn {
-            display: inline-block;
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
+        }
+
+        .left-actions {
+            flex: 1;
+        }
+
+        .right-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .back-btn, .edit-icon, .delete-btn {
             text-decoration: none;
             color: black;
             font-size: 1rem;
+            border: 1px solid black;
+            padding: 6px 12px;
+            background: none;
+            cursor: pointer;
         }
 
         .post-title {
@@ -59,7 +77,17 @@
 <body>
 
 <div class="container">
-    <a th:href="@{/posts}" class="back-btn">← Back to All Posts</a>
+    <div class="header-actions">
+        <div class="left-actions">
+            <a th:href="@{/posts}" class="back-btn">← Back to All Posts</a>
+        </div>
+        <div class="right-actions">
+            <a th:href="@{'/posts/' + ${post.id} + '/edit-post'}" class="edit-icon">Edit</a>
+            <form th:action="@{'/posts/post-delete/' + ${post.id}}" method="get" th:object="${post}">
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </div>
+    </div>
 
     <div class="post-title" th:text="${post.title}">Post Title</div>
 

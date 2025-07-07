@@ -40,16 +40,14 @@
             border-radius: 5px;
             font-size: 1rem;
             font-weight: bold;
-        }
-
-        .btn-danger {
-            background-color: #000;
-            color: #fff;
+            cursor: pointer;
         }
 
         .post-grid {
+            margin: auto;
+            width: 70%;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 25px;
         }
 
@@ -60,6 +58,12 @@
             padding: 20px;
             display: flex;
             flex-direction: column;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .card:hover {
+            background-color: #f4f4f4;
         }
 
         .meta, .info, .excerpt, .tag {
@@ -97,18 +101,6 @@
             font-size: 0.8rem;
         }
 
-        .buttons {
-            display: flex;
-            justify-content: space-between;
-            border-top: 1px solid #000;
-            padding-top: 10px;
-            margin-top: auto;
-        }
-
-        form {
-            display: inline-block;
-        }
-
         .sr-only {
             position: absolute;
             width: 1px;
@@ -130,11 +122,13 @@
 </div>
 
 <div class="post-grid">
-    <div th:each="post : ${posts}" class="card">
+    <div th:each="post : ${posts}"
+         class="card"
+         th:onclick="|window.location.href='/posts/${post.id}'|">
         <div>
             <div class="meta">
-                In <strong>BlogExplorer</strong> by <span th:text="${post.author}"
-                                                          style="font-weight: 500;">Author Name</span>
+                In <strong>BlogExplorer</strong> by
+                <span th:text="${post.author}" style="font-weight: 500;">Author Name</span>
             </div>
 
             <div class="title" th:text="${post.title}">Your Blog Post Title</div>
@@ -151,14 +145,6 @@
             <div class="tags">
                 <span th:each="tag : ${post.tags}" th:text="${tag.name}" class="tag">Tag</span>
             </div>
-        </div>
-
-        <div class="buttons">
-            <a th:href="@{'/posts/' + ${post.id}}" class="btn">Read More</a>
-            <form th:action="@{'/posts/post-delete/' + ${post.id}}" method="get">
-                <input type="hidden" name="_method" value="delete"/>
-                <button type="submit" class="btn btn-danger">Delete</button>
-            </form>
         </div>
     </div>
 </div>

@@ -90,7 +90,7 @@
     <input type="text" th:field="*{author}" id="author" placeholder="Author name" required/>
 
     <label for="tags">Select Tags</label>
-    <select name="tagIds" id="tags" multiple>
+    <select name="tagIds" id="tags" multiple required>
         <option th:each="tag : ${tags}" th:value="${tag.id}" th:text="${tag.name}"></option>
     </select>
 

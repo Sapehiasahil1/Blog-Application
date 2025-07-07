@@ -48,4 +48,21 @@ public class PostService {
     public void deletePost(int postId) {
         postRepository.deleteById(postId);
     }
+
+    public Post updatePost(Post post, List<Integer> tagIds) {
+        Post existingPost = postRepository.findById(post.getId())
+                .orElseThrow(()-> new RuntimeException("Post not found with id " + post.getId()));
+
+        existingPost.setTitle(post.getTitle());
+        existingPost.setExcerpt(post.getExcerpt().trim());
+        existingPost.setContent(post.getContent().trim());
+        existingPost.setAuthor(post.getAuthor());
+        existingPost.setPublished(post.isPublished());
+        existingPost.setUpdatedAt(new Date());
+
+        List<Tag> tags = tagRepository.findAllById(tagIds);
+        existingPost.setTags(tags);
+
+        return postRepository.save(existingPost);
+    }
 }

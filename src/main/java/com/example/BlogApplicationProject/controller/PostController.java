@@ -67,4 +67,22 @@ public class PostController {
 
         return "redirect:/posts";
     }
+
+    @GetMapping("/{postId}/edit-post")
+    public String showEditPostPage(Model model, @PathVariable int postId) {
+        Post post = postService.getPostById(postId);
+        List<Tag> tags = tagService.getAllTags();
+
+        model.addAttribute("post", post);
+        model.addAttribute("tags", tags);
+
+        return "edit-post";
+    }
+
+    @PostMapping("/update-post")
+    public String updatePost(@ModelAttribute Post post, @RequestParam List<Integer> tagIds) {
+        postService.updatePost(post, tagIds);
+
+        return "redirect:/posts";
+    }
 }
