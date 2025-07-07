@@ -35,4 +35,23 @@ public class CommentServiceImpl implements CommentService {
     public List<Comment> getAllCommentsByPostId(int postId) {
         return commentRepository.findByPostId(postId);
     }
+
+    public Comment getCommentById(int commentId) {
+        return commentRepository.findById(commentId)
+                .orElseThrow(()-> new RuntimeException("Comment not found with id " + commentId));
+    }
+
+    public void deleteCommentById(int commentId) {
+        commentRepository.deleteById(commentId);
+    }
+
+    public Comment editComment(int commentId, Comment comment) {
+        Comment existingComment = commentRepository.findById(commentId)
+                .orElseThrow(()-> new RuntimeException("Comment not found with id "+ commentId));
+
+        existingComment.setComment(comment.getComment());
+        existingComment.setUpdatedAt(new Date());
+
+        return commentRepository.save(existingComment);
+    }
 }

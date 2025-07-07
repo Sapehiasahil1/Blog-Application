@@ -163,7 +163,7 @@
 <div class="container">
     <div class="header-actions">
         <div class="left-actions">
-            <a th:href="@{/posts}" class="back-btn">← Back to All Posts</a>
+            <a th:href="@{/posts}" class="back-btn">Back</a>
         </div>
         <div class="right-actions">
             <a th:href="@{'/posts/' + ${post.id} + '/edit-post'}" class="edit-icon">Edit</a>
@@ -191,12 +191,19 @@
     <div class="comments-section">
         <h3>Comments (<span th:text="${#lists.size(post.comments)}">0</span>)</h3>
 
-        <div th:each="comment : ${post.comments}" class="comment">
-            <div class="comment-meta">
-                <strong th:text="${comment.name}">Name</strong> ·
-                <span th:text="${#dates.format(comment.createdAt, 'dd MMM yyyy HH:mm')}">Date</span>
+            <div th:each="comment : ${post.comments}" class="comment">
+                <div class="comment-meta">
+                    <strong th:text="${comment.name}">Name</strong> ·
+                    <span th:text="${#dates.format(comment.createdAt, 'dd MMM yyyy HH:mm')}">Date</span>
+                </div>
+                <div class="comment-text" th:text="${comment.comment}">Comment</div>
+            <div class="comment-actions">
+                <a th:href="@{'/posts'+'/edit-comment/'+${comment.id} }">✏️</a>
+                <form th:action="@{'/posts/'+${post.id} +'/delete-comment/'+ ${comment.id}}" method="post">
+                    <input type="hidden" name="_method" value="delete" />
+                    <button type="submit">🗑️</button>
+                </form>
             </div>
-            <div class="comment-text" th:text="${comment.comment}">Comment</div>
         </div>
     </div>
 
