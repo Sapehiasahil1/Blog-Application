@@ -10,4 +10,5 @@ public interface PostService {
     Post getPostById(int postId);
     void deletePost(int postId);
     Post updatePost(Post post, String tags);
+    List<Post> searchPostsByKeyword(String keyword);
 }

@@ -80,4 +80,13 @@ public class PostController {
 
         return "redirect:/posts";
     }
+
+    @GetMapping("/search")
+    public String searchPosts(@RequestParam String keyword, Model model) {
+        List<Post> posts = postService.searchPostsByKeyword(keyword);
+
+        model.addAttribute("posts",posts);
+
+        return "home-page";
+    }
 }

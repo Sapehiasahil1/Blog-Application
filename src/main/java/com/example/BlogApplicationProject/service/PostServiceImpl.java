@@ -67,6 +67,10 @@ public class PostServiceImpl implements PostService {
         return postRepository.save(existingPost);
     }
 
+    public List<Post> searchPostsByKeyword(String keyword) {
+        return postRepository.findPostsByKeyword(keyword);
+    }
+
     private List<Tag> processTags(String tags, Date date) {
         if (tags == null || tags.isEmpty()) {
             return Collections.emptyList();

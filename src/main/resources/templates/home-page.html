@@ -24,11 +24,40 @@
             margin-bottom: 40px;
             padding-bottom: 20px;
             border-bottom: 1px solid #000;
+            flex-wrap: nowrap;
+            gap: 20px;
         }
 
         .header h1 {
             font-size: 2.5rem;
             font-weight: bold;
+            white-space: nowrap;
+            margin-right: auto;
+        }
+
+        .header .actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header input[type="text"] {
+            width: 250px;
+            padding: 10px;
+            font-size: 1rem;
+            border: 1px solid #000;
+            border-radius: 5px;
+        }
+
+        .header button {
+            padding: 10px 16px;
+            font-size: 1rem;
+            font-weight: bold;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
         }
 
         .btn {
@@ -101,25 +130,27 @@
             font-size: 0.8rem;
         }
 
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
+        a{
+            text-decoration:none;
+            color:black;
         }
     </style>
 </head>
 <body>
 
 <div class="header">
-    <h1>Blog Explorer</h1>
-    <a th:href="@{/posts/create-post}" class="btn">Create Post</a>
+    <h1><a th:href="@{/posts}">Blog Explorer</a></h1>
+
+    <div class="actions">
+        <form th:action="@{/posts/search}" method="get">
+            <input type="text" name="keyword" placeholder="Search..." required style="width: 250px; padding: 10px; font-size: 1rem; border: 1px solid #000; border-radius: 5px;" />
+            <button type="submit" style="padding: 10px 16px; font-size: 1rem; font-weight: bold; background-color: #000; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Search</button>
+        </form>
+
+        <a th:href="@{/posts/create-post}" class="btn">Create Post</a>
+    </div>
 </div>
+
 
 <div class="post-grid">
     <div th:each="post : ${posts}"
