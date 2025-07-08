@@ -7,8 +7,7 @@ import com.example.BlogApplicationProject.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 @Service
 public class PostServiceImpl implements PostService {
@@ -26,7 +25,7 @@ public class PostServiceImpl implements PostService {
         return postRepository.findAll();
     }
 
-    public Post addPost(Post post, List<Integer> tagIds) {
+    public Post addPost(Post post, String tags) {
         Date today = new Date();
 
         post.setCreatedAt(today);
@@ -34,11 +33,12 @@ public class PostServiceImpl implements PostService {
         post.setPublished(true);
         post.setPublishedAt(today);
 
-        List<Tag> tags = tagRepository.findAllById(tagIds);
-        post.setTags(tags);
+        List<Tag> tagList = processTags(tags, today);
+        post.setTags(tagList);
 
         return postRepository.save(post);
     }
+
 
     public Post getPostById(int postId) {
         return postRepository.findById(postId)
@@ -49,20 +49,55 @@ public class PostServiceImpl implements PostService {
         postRepository.deleteById(postId);
     }
 
-    public Post updatePost(Post post, List<Integer> tagIds) {
+    public Post updatePost(Post post, String tags) {
         Post existingPost = postRepository.findById(post.getId())
-                .orElseThrow(()-> new RuntimeException("Post not found with id " + post.getId()));
+                .orElseThrow(() -> new RuntimeException("Post not found with id " + post.getId()));
 
+        Date today = new Date();
         existingPost.setTitle(post.getTitle());
         existingPost.setExcerpt(post.getExcerpt().trim());
         existingPost.setContent(post.getContent().trim());
         existingPost.setAuthor(post.getAuthor());
         existingPost.setPublished(post.isPublished());
-        existingPost.setUpdatedAt(new Date());
+        existingPost.setUpdatedAt(today);
 
-        List<Tag> tags = tagRepository.findAllById(tagIds);
-        existingPost.setTags(tags);
+        List<Tag> tagList = processTags(tags, today);
+        existingPost.setTags(tagList);
 
         return postRepository.save(existingPost);
+    }
+
+    private List<Tag> processTags(String tags, Date date) {
+        if (tags == null || tags.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        Set<String> tagNames = new HashSet<>();
+        String[] tagArray = tags.split(",");
+
+        for (String tag : tagArray) {
+            String normalized = tag.trim().toLowerCase();
+            if (!normalized.isEmpty()) {
+                tagNames.add(normalized);
+            }
+        }
+
+        List<Tag> existingTags = tagRepository.findByNameIn(tagNames);
+
+        Map<String, Tag> tagMap = new HashMap<>();
+        for (Tag tag : existingTags) {
+            tagMap.put(tag.getName().toLowerCase(), tag);
+        }
+
+        List<Tag> finalTags = new ArrayList<>();
+        for (String name : tagNames) {
+            if (tagMap.containsKey(name)) {
+                finalTags.add(tagMap.get(name));
+            } else {
+                finalTags.add(new Tag(name, date, date));
+            }
+        }
+
+        return finalTags;
     }
 }

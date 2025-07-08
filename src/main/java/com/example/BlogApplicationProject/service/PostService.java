@@ -6,9 +6,8 @@ import java.util.List;
 
 public interface PostService {
     List<Post> getAllPosts();
-    Post addPost(Post post, List<Integer> tagIds);
+    Post addPost(Post post, String tags);
     Post getPostById(int postId);
     void deletePost(int postId);
-    Post updatePost(Post post, List<Integer> tagIds);
-
+    Post updatePost(Post post, String tags);
 }

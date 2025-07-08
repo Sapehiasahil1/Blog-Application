@@ -89,10 +89,8 @@
     <label for="author">Author</label>
     <input type="text" th:field="*{author}" id="author" placeholder="Author name" required/>
 
-    <label for="tags">Select Tags</label>
-    <select name="tagIds" id="tags" multiple required>
-        <option th:each="tag : ${tags}" th:value="${tag.id}" th:text="${tag.name}"></option>
-    </select>
+    <label for="createdTags">Add Tags</label>
+    <input type="text" name="createdTags" id="createdTags" placeholder="e.g., spring,java,backend"/>
 
     <button type="submit">Publish Post</button>
 </form>

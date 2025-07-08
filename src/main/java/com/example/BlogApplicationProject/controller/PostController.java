@@ -2,7 +2,6 @@ package com.example.BlogApplicationProject.controller;
 
 import com.example.BlogApplicationProject.entity.Comment;
 import com.example.BlogApplicationProject.entity.Post;
-import com.example.BlogApplicationProject.entity.Tag;
 import com.example.BlogApplicationProject.service.PostService;
 import com.example.BlogApplicationProject.service.TagService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,19 +36,15 @@ public class PostController {
     @GetMapping("/create-post")
     public String showCreatePostPage(Model model) {
         Post post = new Post();
-        List<Tag> tags = tagService.getAllTags();
-
         model.addAttribute("post", post);
-        model.addAttribute("tags", tags);
-
         return "create-post";
     }
 
     @PostMapping
     public String createPost(@ModelAttribute("post") Post post,
-                             @RequestParam("tagIds") List<Integer> tagIds) {
-        postService.addPost(post, tagIds);
-
+                             @RequestParam("createdTags") String tags
+    ) {
+        postService.addPost(post, tags);
         return "redirect:/posts";
     }
 
@@ -73,17 +68,15 @@ public class PostController {
     @GetMapping("/{postId}/edit-post")
     public String showEditPostPage(Model model, @PathVariable int postId) {
         Post post = postService.getPostById(postId);
-        List<Tag> tags = tagService.getAllTags();
 
         model.addAttribute("post", post);
-        model.addAttribute("tags", tags);
 
         return "edit-post";
     }
 
     @PostMapping("/update-post")
-    public String updatePost(@ModelAttribute Post post, @RequestParam List<Integer> tagIds) {
-        postService.updatePost(post, tagIds);
+    public String updatePost(@ModelAttribute Post post, @RequestParam String createdTags) {
+        postService.updatePost(post, createdTags);
 
         return "redirect:/posts";
     }
