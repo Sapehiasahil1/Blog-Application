@@ -1,11 +1,11 @@
 package com.example.BlogApplicationProject.repository;
 
 import com.example.BlogApplicationProject.entity.Post;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-
-import java.util.List;
 
 @Repository
 public interface PostRepository extends JpaRepository<Post, Integer> {
@@ -15,5 +15,5 @@ public interface PostRepository extends JpaRepository<Post, Integer> {
             "OR LOWER(p.content) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
             "OR LOWER(p.author) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
             "OR LOWER(t.name) LIKE LOWER(CONCAT('%', :keyword, '%'))")
-    List<Post> findPostsByKeyword(String keyword);
+    Page<Post> findPostsByKeyword(String keyword, Pageable pageable);
 }

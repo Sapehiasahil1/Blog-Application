@@ -17,42 +17,43 @@
             padding: 40px;
         }
 
+        a {
+            text-decoration: none;
+            color: black;
+        }
+
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             padding-bottom: 20px;
             border-bottom: 1px solid #000;
-            flex-wrap: nowrap;
-            gap: 20px;
         }
 
         .header h1 {
             font-size: 2.5rem;
             font-weight: bold;
-            white-space: nowrap;
-            margin-right: auto;
         }
 
-        .header .actions {
+        .actions {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .header input[type="text"] {
-            width: 250px;
-            padding: 10px;
+        .actions input[type="text"] {
+            width: 220px;
+            padding: 8px;
             font-size: 1rem;
             border: 1px solid #000;
             border-radius: 5px;
         }
 
-        .header button {
-            padding: 10px 16px;
+        .actions button,
+        .btn {
+            padding: 8px 16px;
             font-size: 1rem;
-            font-weight: bold;
             background-color: #000;
             color: #fff;
             border: none;
@@ -60,24 +61,26 @@
             cursor: pointer;
         }
 
-        .btn {
-            padding: 10px 20px;
-            background-color: #000;
-            color: #fff;
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
+        .sort-form {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sort-form select {
+            padding: 6px 10px;
             font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
+            border: 1px solid #000;
+            border-radius: 5px;
         }
 
         .post-grid {
-            margin: auto;
-            width: 70%;
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 25px;
+            width: 70%;
+            margin: auto;
         }
 
         .card {
@@ -85,8 +88,6 @@
             border: 1px solid #000;
             border-radius: 8px;
             padding: 20px;
-            display: flex;
-            flex-direction: column;
             cursor: pointer;
             transition: background-color 0.2s ease;
         }
@@ -130,9 +131,24 @@
             font-size: 0.8rem;
         }
 
-        a{
-            text-decoration:none;
-            color:black;
+        .pagination {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pagination a, .pagination span {
+            padding: 8px 12px;
+            border: 1px solid #000;
+            border-radius: 5px;
+            text-decoration: none;
+            color: black;
+        }
+
+        .pagination .current-page {
+            background-color: #000;
+            color: #fff;
         }
     </style>
 </head>
@@ -140,44 +156,57 @@
 
 <div class="header">
     <h1><a th:href="@{/posts}">Blog Explorer</a></h1>
-
     <div class="actions">
         <form th:action="@{/posts/search}" method="get">
-            <input type="text" name="keyword" placeholder="Search..." required style="width: 250px; padding: 10px; font-size: 1rem; border: 1px solid #000; border-radius: 5px;" />
-            <button type="submit" style="padding: 10px 16px; font-size: 1rem; font-weight: bold; background-color: #000; color: #fff; border: none; border-radius: 5px; cursor: pointer;">Search</button>
+            <input type="text" name="keyword" placeholder="Search..." th:value="${keyword}" required />
+            <button type="submit">Search</button>
         </form>
-
         <a th:href="@{/posts/create-post}" class="btn">Create Post</a>
     </div>
 </div>
 
+<form th:action="${keyword} != null ? @{/posts/search} : @{/posts}" method="get" class="sort-form">
+    <select name="sortDir" id="sortDir">
+        <option value="" disabled th:selected="${sortDir == null or sortDir == ''}">Sort</option>
+        <option value="desc" th:selected="${sortDir == 'desc'}">Descending</option>
+        <option value="asc" th:selected="${sortDir == 'asc'}">Ascending</option>
+    </select>
+
+    <input type="hidden" name="keyword" th:value="${keyword}" />
+    <button type="submit">Apply</button>
+</form>
 
 <div class="post-grid">
-    <div th:each="post : ${posts}"
-         class="card"
+    <div th:each="post : ${posts}" class="card"
          th:onclick="|window.location.href='/posts/${post.id}'|">
-        <div>
-            <div class="meta">
-                In <strong>BlogExplorer</strong> by
-                <span th:text="${post.author}" style="font-weight: 500;">Author Name</span>
-            </div>
-
-            <div class="title" th:text="${post.title}">Your Blog Post Title</div>
-
-            <div class="excerpt" th:text="${post.excerpt}">
-                Summary or excerpt of blog post content.
-            </div>
-
-            <div class="info">
-                <span th:text="${#dates.format(post.publishedAt, 'dd MMM yyyy HH:mm')}">Date</span>
-                <span>Comments: <span th:text="${#lists.size(post.comments)}">2</span></span>
-            </div>
-
-            <div class="tags">
-                <span th:each="tag : ${post.tags}" th:text="${tag.name}" class="tag">Tag</span>
-            </div>
+        <div class="meta">
+            In <strong>BlogExplorer</strong> by <span th:text="${post.author}">Author</span>
+        </div>
+        <div class="title" th:text="${post.title}">Post Title</div>
+        <div class="excerpt" th:text="${post.excerpt}">Excerpt...</div>
+        <div class="info">
+            <span th:text="${#dates.format(post.publishedAt, 'dd MMM yyyy HH:mm')}">Date</span>
+            <span>Comments: <span th:text="${#lists.size(post.comments)}">0</span></span>
+        </div>
+        <div class="tags">
+            <span class="tag" th:each="tag : ${post.tags}" th:text="${tag.name}">Tag</span>
         </div>
     </div>
+</div>
+
+<div class="pagination" th:if="${totalPages > 1}">
+    <a th:href="@{/posts(pageNo=${currentPage - 1}, sortBy=${sortBy}, sortDir=${sortDir}, keyword=${keyword})}"
+       th:if="${currentPage > 0}">&laquo; Prev</a>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+        <a th:if="${i != currentPage}"
+           th:href="@{/posts(pageNo=${i}, sortBy=${sortBy}, sortDir=${sortDir}, keyword=${keyword})}"
+           th:text="${i + 1}">1</a>
+        <span th:if="${i == currentPage}" class="current-page" th:text="${i + 1}">1</span>
+    </span>
+
+    <a th:href="@{/posts(pageNo=${currentPage + 1}, sortBy=${sortBy}, sortDir=${sortDir}, keyword=${keyword})}"
+       th:if="${currentPage + 1 < totalPages}">Next &raquo;</a>
 </div>
 
 </body>

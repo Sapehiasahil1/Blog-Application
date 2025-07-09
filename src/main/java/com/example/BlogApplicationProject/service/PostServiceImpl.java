@@ -5,6 +5,8 @@ import com.example.BlogApplicationProject.entity.Tag;
 import com.example.BlogApplicationProject.repository.PostRepository;
 import com.example.BlogApplicationProject.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -21,8 +23,8 @@ public class PostServiceImpl implements PostService {
         this.tagRepository = tagRepository;
     }
 
-    public List<Post> getAllPosts() {
-        return postRepository.findAll();
+    public Page<Post> getAllPosts(Pageable pageable) {
+        return postRepository.findAll(pageable);
     }
 
     public Post addPost(Post post, String tags) {
@@ -38,7 +40,6 @@ public class PostServiceImpl implements PostService {
 
         return postRepository.save(post);
     }
-
 
     public Post getPostById(int postId) {
         return postRepository.findById(postId)
@@ -67,8 +68,8 @@ public class PostServiceImpl implements PostService {
         return postRepository.save(existingPost);
     }
 
-    public List<Post> searchPostsByKeyword(String keyword) {
-        return postRepository.findPostsByKeyword(keyword);
+    public Page<Post> searchPostsByKeyword(String keyword, Pageable pageable) {
+        return postRepository.findPostsByKeyword(keyword,pageable);
     }
 
     private List<Tag> processTags(String tags, Date date) {
