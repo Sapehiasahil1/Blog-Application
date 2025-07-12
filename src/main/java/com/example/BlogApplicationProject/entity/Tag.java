@@ -23,7 +23,7 @@ public class Tag {
     @Column(name = "updated_at")
     private Date updatedAt;
 
-    @ManyToMany(mappedBy = "tags", cascade = {CascadeType.PERSIST, CascadeType.DETACH, CascadeType.MERGE, CascadeType.REFRESH})
+    @ManyToMany(mappedBy = "tags")
     private List<Post> posts;
 
     public Tag() {

@@ -6,7 +6,9 @@ import com.example.BlogApplicationProject.repository.PostRepository;
 import com.example.BlogApplicationProject.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -23,7 +25,42 @@ public class PostServiceImpl implements PostService {
         this.tagRepository = tagRepository;
     }
 
-    public Page<Post> getAllPosts(Pageable pageable) {
+    public Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize) {
+        Sort sort;
+        if ("asc".equalsIgnoreCase(sortDir)) {
+            sort = Sort.by(sortBy).ascending();
+        } else {
+            sort = Sort.by(sortBy).descending();
+        }
+        Pageable pageable = PageRequest.of(pageNo, pageSize, sort);
+
+        return postRepository.findAll(pageable);
+    }
+
+    public Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize,
+                                  List<String> authors, List<Integer> tagIds) {
+        Sort sort = "asc".equalsIgnoreCase(sortDir)
+                ? Sort.by(sortBy).ascending()
+                : Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(pageNo, pageSize, sort);
+
+        List<Tag> allTags = Collections.emptyList();
+        if (tagIds != null && !tagIds.isEmpty()) {
+            allTags = tagRepository.findAllById(tagIds);
+        }
+
+        boolean hasAuthors = authors != null && !authors.isEmpty();
+        boolean hasTags = !allTags.isEmpty();
+
+        if (hasAuthors && hasTags) {
+            return postRepository.findPostsByTagsAndAuthors(allTags, authors, pageable);
+        } else if (hasAuthors) {
+            return postRepository.findPostsByAuthors(authors, pageable);
+        } else if (hasTags) {
+            return postRepository.findPostsByTags(allTags, pageable);
+        }
+
         return postRepository.findAll(pageable);
     }
 
@@ -68,8 +105,36 @@ public class PostServiceImpl implements PostService {
         return postRepository.save(existingPost);
     }
 
-    public Page<Post> searchPostsByKeyword(String keyword, Pageable pageable) {
-        return postRepository.findPostsByKeyword(keyword,pageable);
+    public Page<Post> searchPostsByKeyword(String keyword,String sortBy, String sortDir, int pageNo, int pageSize, List<String> authors, List<Integer> tagIds) {
+        Sort sort;
+        if ("asc".equalsIgnoreCase(sortDir)) {
+            sort = Sort.by(sortBy).ascending();
+        } else {
+            sort = Sort.by(sortBy).descending();
+        }
+        Pageable pageable = PageRequest.of(pageNo, pageSize, sort);
+
+        List<Tag> allTags = Collections.emptyList();
+        if (tagIds != null && !tagIds.isEmpty()) {
+            allTags = tagRepository.findAllById(tagIds);
+        }
+
+        boolean hasAuthors = authors != null && !authors.isEmpty();
+        boolean hasTags = !allTags.isEmpty();
+
+        if(hasAuthors && hasTags) {
+            return postRepository.findPostsByKeywordAndTagsAndAuthors(keyword, allTags, authors, pageable);
+        } else if(hasAuthors) {
+            return postRepository.findPostsByKeywordAndAuthors(keyword, authors, pageable);
+        } else if(hasTags) {
+            return postRepository.findPostsByKeywordAndTags(keyword, allTags, pageable);
+        }
+
+        return postRepository.findPostsByKeyword(keyword, pageable);
+    }
+
+    public List<String> getAllAuthors() {
+        return postRepository.findAllAuthors();
     }
 
     private List<Tag> processTags(String tags, Date date) {
