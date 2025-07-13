@@ -196,9 +196,9 @@
 <body>
 
 <div class="header">
-    <h1><a th:href="@{/posts}">Blog Explorer</a></h1>
+    <h1><a th:href="@{/}">Blog Explorer</a></h1>
     <div class="actions">
-        <form th:action="@{/posts}" method="get">
+        <form th:action="@{/}" method="get">
             <input type="text" name="keyword" placeholder="Search..." th:value="${keyword}" required />
             <button type="submit">Search</button>
         </form>
@@ -209,7 +209,7 @@
 <div class="main-content">
     <aside>
         <h3>Filters</h3>
-        <form th:action="@{/posts}" method="get">
+        <form th:action="@{/}" method="get">
 
             <label>Author:</label>
             <div class="dropdown">
@@ -272,17 +272,17 @@
         </div>
 
         <div class="pagination" th:if="${totalPages > 1}">
-            <a th:href="@{/posts(pageNo=${currentPage - 1}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
+            <a th:href="@{/(pageNo=${currentPage - 1}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
                th:if="${currentPage > 0}">&laquo; Prev</a>
 
             <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
                 <a th:if="${i != currentPage}"
-                   th:href="@{/posts(pageNo=${i}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
+                   th:href="@{/(pageNo=${i}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
                    th:text="${i + 1}">1</a>
                 <span th:if="${i == currentPage}" class="current-page" th:text="${i + 1}">1</span>
             </span>
 
-            <a th:href="@{/posts(pageNo=${currentPage + 1}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
+            <a th:href="@{/(pageNo=${currentPage + 1}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
                th:if="${currentPage + 1 < totalPages}">Next &raquo;</a>
         </div>
     </div>

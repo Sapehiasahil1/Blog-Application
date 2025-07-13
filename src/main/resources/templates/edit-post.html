@@ -70,7 +70,6 @@
 <div class="container">
     <h2>Edit Blog Post</h2>
     <form th:action="@{/posts/update-post}" method="post" th:object="${post}">
-        <!-- Hidden field to carry post ID -->
         <input type="hidden" th:field="*{id}" />
 
         <label for="title">Title</label>

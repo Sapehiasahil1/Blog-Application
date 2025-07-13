@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @Controller
-@RequestMapping("/posts")
 public class PostController {
 
     private final PostService postService;
@@ -61,7 +60,7 @@ public class PostController {
         return "home-page";
     }
 
-    @GetMapping("/create-post")
+    @GetMapping("/posts/create-post")
     public String showCreatePostPage(Model model) {
         Post post = new Post();
         model.addAttribute("post", post);
@@ -69,16 +68,16 @@ public class PostController {
         return "create-post";
     }
 
-    @PostMapping
+    @PostMapping("/posts")
     public String createPost(@ModelAttribute("post") Post post,
                              @RequestParam("createdTags") String tags
     ) {
         postService.addPost(post, tags);
 
-        return "redirect:/posts";
+        return "redirect:/";
     }
 
-    @GetMapping("/{postId}")
+    @GetMapping("/posts/{postId}")
     public String showDetailPostPage(Model model, @PathVariable int postId) {
         Post post = postService.getPostById(postId);
 
@@ -88,14 +87,14 @@ public class PostController {
         return "post-detail";
     }
 
-    @GetMapping("/post-delete/{postId}")
+    @GetMapping("/posts/post-delete/{postId}")
     public String deletePost(Model model, @PathVariable int postId) {
         postService.deletePost(postId);
 
-        return "redirect:/posts";
+        return "redirect:/";
     }
 
-    @GetMapping("/{postId}/edit-post")
+    @GetMapping("/posts/{postId}/edit-post")
     public String showEditPostPage(Model model, @PathVariable int postId) {
         Post post = postService.getPostById(postId);
 
@@ -104,10 +103,10 @@ public class PostController {
         return "edit-post";
     }
 
-    @PostMapping("/update-post")
+    @PostMapping("/posts/update-post")
     public String updatePost(@ModelAttribute Post post, @RequestParam String createdTags) {
         postService.updatePost(post, createdTags);
 
-        return "redirect:/posts";
+        return "redirect:/posts/" + post.getId();
     }
 }
