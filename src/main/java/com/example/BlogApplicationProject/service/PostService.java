@@ -7,7 +7,6 @@ import org.springframework.data.domain.Pageable;
 import java.util.List;
 
 public interface PostService {
-    Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize);
     Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize, List<String> author, List<Integer> tagIds);
     Post addPost(Post post, String tags);
     Post getPostById(int postId);
@@ -15,4 +14,5 @@ public interface PostService {
     Post updatePost(Post post, String tags);
     Page<Post> searchPostsByKeyword(String keyword,String sortBy, String sortDir, int pageNo, int pageSize, List<String> author, List<Integer> tagIds);
     List<String> getAllAuthors();
+    boolean checkPermission(int postId);
 }

@@ -60,7 +60,7 @@ public class PostController {
         return "home-page";
     }
 
-    @GetMapping("/posts/create-post")
+    @GetMapping("/create-post")
     public String showCreatePostPage(Model model) {
         Post post = new Post();
         model.addAttribute("post", post);
@@ -77,24 +77,26 @@ public class PostController {
         return "redirect:/";
     }
 
-    @GetMapping("/posts/{postId}")
+    @GetMapping("/post-detail/{postId}")
     public String showDetailPostPage(Model model, @PathVariable int postId) {
         Post post = postService.getPostById(postId);
+        boolean hasPermission = postService.checkPermission(postId);
 
+        model.addAttribute("hasPermission", hasPermission);
         model.addAttribute("post", post);
         model.addAttribute("coment", new Comment());
 
         return "post-detail";
     }
 
-    @GetMapping("/posts/post-delete/{postId}")
+    @GetMapping("/post-delete/{postId}")
     public String deletePost(Model model, @PathVariable int postId) {
         postService.deletePost(postId);
 
         return "redirect:/";
     }
 
-    @GetMapping("/posts/{postId}/edit-post")
+    @GetMapping("/edit-post/{postId}")
     public String showEditPostPage(Model model, @PathVariable int postId) {
         Post post = postService.getPostById(postId);
 
@@ -103,10 +105,10 @@ public class PostController {
         return "edit-post";
     }
 
-    @PostMapping("/posts/update-post")
+    @PostMapping("/update-post")
     public String updatePost(@ModelAttribute Post post, @RequestParam String createdTags) {
         postService.updatePost(post, createdTags);
 
-        return "redirect:/posts/" + post.getId();
+        return "redirect:/post-detail/" + post.getId();
     }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Blog Home</title>
@@ -202,7 +202,14 @@
             <input type="text" name="keyword" placeholder="Search..." th:value="${keyword}" required />
             <button type="submit">Search</button>
         </form>
-        <a th:href="@{/posts/create-post}" class="btn">Create Post</a>
+
+        <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn">Login</a>
+
+        <a sec:authorize="hasAnyRole('AUTHOR','ADMIN')" th:href="@{/create-post}" class="btn">Create Post</a>
+
+        <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+            <button type="submit" class="btn">Logout</button>
+        </form>
     </div>
 </div>
 
@@ -255,7 +262,7 @@
     <div style="width: 78%;">
         <div class="post-grid">
             <div th:each="post : ${posts}" class="card"
-                 th:onclick="|window.location.href='/posts/${post.id}'|">
+                 th:onclick="|window.location.href='/post-detail/${post.id}'|">
                 <div class="meta">
                     In <strong>BlogExplorer</strong> by <span th:text="${post.author}">Author</span>
                 </div>
@@ -274,13 +281,6 @@
         <div class="pagination" th:if="${totalPages > 1}">
             <a th:href="@{/(pageNo=${currentPage - 1}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
                th:if="${currentPage > 0}">&laquo; Prev</a>
-
-            <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
-                <a th:if="${i != currentPage}"
-                   th:href="@{/(pageNo=${i}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
-                   th:text="${i + 1}">1</a>
-                <span th:if="${i == currentPage}" class="current-page" th:text="${i + 1}">1</span>
-            </span>
 
             <a th:href="@{/(pageNo=${currentPage + 1}, sortBy=${sortBy}, sortDir=${sortDir}, author=${author}, tagIds=${tagIds}, keyword=${keyword})}"
                th:if="${currentPage + 1 < totalPages}">Next &raquo;</a>

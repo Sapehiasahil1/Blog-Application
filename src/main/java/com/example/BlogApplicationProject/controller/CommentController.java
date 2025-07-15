@@ -8,7 +8,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 @Controller
-@RequestMapping("/posts")
 public class CommentController {
 
     private final CommentService commentService;
@@ -18,18 +17,18 @@ public class CommentController {
         this.commentService = commentService;
     }
 
-    @PostMapping("/{postId}/add-comment")
+    @PostMapping("/add-comment/{postId}")
     public String addComment(@ModelAttribute("coment")Comment comment, @PathVariable int postId) {
         commentService.addComment(comment, postId);
 
-        return "redirect:/posts/" + postId;
+        return "redirect:/post-detail/" + postId;
     }
 
-    @PostMapping("/{postId}/delete-comment/{commentId}")
+    @PostMapping("/delete-comment/{postId}/{commentId}")
     public String deleteComment(@PathVariable int postId, @PathVariable int commentId) {
         commentService.deleteCommentById(commentId);
 
-        return "redirect:/posts/{postId}";
+        return "redirect:/post-detail/" + postId;
     }
 
     @GetMapping("/edit-comment/{commentId}")
@@ -40,10 +39,10 @@ public class CommentController {
         return "edit-comment";
     }
 
-    @PostMapping("/{commentId}/update-comment")
+    @PostMapping("/update-comment/{commentId}")
     public String updateComment(@PathVariable int commentId, @ModelAttribute("coment") Comment comment) {
         commentService.editComment(commentId, comment);
 
-        return "redirect:/posts/" + commentService.getCommentById(commentId).getPost().getId();
+        return "redirect:/post-detail/" + commentService.getCommentById(commentId).getPost().getId();
     }
 }

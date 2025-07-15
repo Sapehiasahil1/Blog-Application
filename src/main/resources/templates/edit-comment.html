@@ -66,13 +66,13 @@
 <div class="container">
     <h2>Edit Comment</h2>
 
-    <form th:action="@{'/posts/' + ${coment.id} + '/update-comment'}" method="post" th:object="${coment}">
+    <form th:action="@{'/update-comment/'+ ${coment.id}}" method="post" th:object="${coment}">
         <label for="comment">Your Comment</label>
         <textarea id="comment" th:field="*{comment}" required></textarea>
         <button type="submit">Update Comment</button>
     </form>
 
-    <a th:href="@{'/posts/' + ${coment.post.id}}" class="back-link">Back</a>
+    <a th:href="@{'/post-detail/' + ${coment.post.id}}" class="back-link">Back</a>
 </div>
 
 </body>

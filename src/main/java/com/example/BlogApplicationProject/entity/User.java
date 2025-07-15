@@ -13,10 +13,10 @@ public class User {
     @Column(name = "id")
     private int id;
 
-    @Column(name = "user_name")
+    @Column(name = "user_name", unique = true)
     private String userName;
 
-    @Column(name = "email")
+    @Column(name = "email", unique = true)
     private String email;
 
     @Column(name = "password")
@@ -27,6 +27,10 @@ public class User {
 
     @OneToMany(mappedBy = "userComment", cascade = CascadeType.ALL)
     private List<Comment> comments;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "authority_id")
+    private Authorities authority;
 
     public User() {
 
@@ -84,6 +88,14 @@ public class User {
 
     public void setComments(List<Comment> comments) {
         this.comments = comments;
+    }
+
+    public Authorities getAuthority() {
+        return authority;
+    }
+
+    public void setAuthority(Authorities authority) {
+        this.authority = authority;
     }
 
     @Override

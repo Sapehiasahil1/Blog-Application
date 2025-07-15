@@ -2,13 +2,17 @@ package com.example.BlogApplicationProject.service;
 
 import com.example.BlogApplicationProject.entity.Post;
 import com.example.BlogApplicationProject.entity.Tag;
+import com.example.BlogApplicationProject.entity.User;
 import com.example.BlogApplicationProject.repository.PostRepository;
 import com.example.BlogApplicationProject.repository.TagRepository;
+import com.example.BlogApplicationProject.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -18,23 +22,13 @@ public class PostServiceImpl implements PostService {
 
     private final PostRepository postRepository;
     private final TagRepository tagRepository;
+    private final UserRepository userRepository;
 
     @Autowired
-    public PostServiceImpl(PostRepository postRepository, TagRepository tagRepository) {
+    public PostServiceImpl(PostRepository postRepository, TagRepository tagRepository, UserRepository userRepository) {
         this.postRepository = postRepository;
         this.tagRepository = tagRepository;
-    }
-
-    public Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize) {
-        Sort sort;
-        if ("asc".equalsIgnoreCase(sortDir)) {
-            sort = Sort.by(sortBy).ascending();
-        } else {
-            sort = Sort.by(sortBy).descending();
-        }
-        Pageable pageable = PageRequest.of(pageNo, pageSize, sort);
-
-        return postRepository.findAll(pageable);
+        this.userRepository = userRepository;
     }
 
     public Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize,
@@ -71,6 +65,13 @@ public class PostServiceImpl implements PostService {
         post.setUpdatedAt(today);
         post.setPublished(true);
         post.setPublishedAt(today);
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email);
+
+        post.setUserPost(user);
+        post.setAuthor(user.getUserName());
 
         List<Tag> tagList = processTags(tags, today);
         post.setTags(tagList);
@@ -135,6 +136,31 @@ public class PostServiceImpl implements PostService {
 
     public List<String> getAllAuthors() {
         return postRepository.findAllAuthors();
+    }
+
+    public boolean checkPermission(int postId) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication.getPrincipal().equals("anonymousUser")) {
+            return false;
+        }
+
+        String email = authentication.getName();
+        User currentUser = userRepository.findByEmail(email);
+
+        if (currentUser == null) {
+            return false;
+        }
+
+        Post currentPost = postRepository.findById(postId)
+                .orElseThrow(() -> new RuntimeException("Post not found with id : " + postId));
+
+        String postAuthor = currentPost.getAuthor();
+
+        return postAuthor.equalsIgnoreCase(currentUser.getUserName()) ||
+                authentication.getAuthorities().stream()
+                        .anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
     }
 
     private List<Tag> processTags(String tags, Date date) {
