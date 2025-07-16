@@ -71,7 +71,9 @@ public class PostServiceImpl implements PostService {
         User user = userRepository.findByEmail(email);
 
         post.setUserPost(user);
-        post.setAuthor(user.getUserName());
+        if(post.getAuthor() == null) {
+            post.setAuthor(user.getUserName());
+        }
 
         List<Tag> tagList = processTags(tags, today);
         post.setTags(tagList);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <title>Create Post</title>
@@ -86,8 +86,16 @@
     <label for="content">Content</label>
     <textarea th:field="*{content}" id="content" rows="5" placeholder="Write your content here..." required></textarea>
 
-<!--    <label for="author">Author</label>-->
-<!--    <input type="text" th:field="*{author}" id="author" placeholder="Author name" />-->
+    <div sec:authorize="hasRole('ADMIN')">
+        <label for="author">Select Author</label>
+        <select th:field="*{author}" id="author" required>
+            <option value="">-- Select a user --</option>
+            <option th:each="user : ${users}"
+                    th:value="${user.userName}"
+                    th:text="${user.userName}">
+            </option>
+        </select>
+    </div>
 
     <label for="createdTags">Add Tags</label>
     <input type="text" name="createdTags" id="createdTags" placeholder="e.g., spring,java,backend" required/>

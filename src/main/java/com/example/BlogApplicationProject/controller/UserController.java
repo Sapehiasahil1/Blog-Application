@@ -27,11 +27,7 @@ public class UserController {
 
     @PostMapping("/add-user")
     public String addUser(@ModelAttribute User user, @RequestParam int roleId) {
-        try {
-            userService.addUser(user, roleId);
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
-        }
+       userService.addUser(user, roleId);
 
         return "redirect:/login";
     }

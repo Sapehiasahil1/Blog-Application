@@ -3,8 +3,10 @@ package com.example.BlogApplicationProject.controller;
 import com.example.BlogApplicationProject.entity.Comment;
 import com.example.BlogApplicationProject.entity.Post;
 import com.example.BlogApplicationProject.entity.Tag;
+import com.example.BlogApplicationProject.entity.User;
 import com.example.BlogApplicationProject.service.PostService;
 import com.example.BlogApplicationProject.service.TagService;
+import com.example.BlogApplicationProject.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
@@ -18,11 +20,13 @@ public class PostController {
 
     private final PostService postService;
     private final TagService tagService;
+    private final UserService userService;
 
     @Autowired
-    public PostController(PostService postService, TagService tagService) {
+    public PostController(PostService postService, TagService tagService, UserService userService) {
         this.postService = postService;
         this.tagService = tagService;
+        this.userService = userService;
     }
 
     @GetMapping
@@ -63,8 +67,10 @@ public class PostController {
     @GetMapping("/create-post")
     public String showCreatePostPage(Model model) {
         Post post = new Post();
-        model.addAttribute("post", post);
+        List<User> users = userService.getAllUsers();
 
+        model.addAttribute("post", post);
+        model.addAttribute("users", users);
         return "create-post";
     }
 

@@ -7,6 +7,8 @@ import com.example.BlogApplicationProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -22,8 +24,12 @@ public class UserServiceImpl implements UserService {
     }
 
     public User addUser(User user, int roleId) {
-        if (userRepository.existsByUserName(user.getUserName()) && userRepository.existsByEmail(user.getEmail())) {
-            throw new RuntimeException("Username '" + user.getUserName() + "' is already taken.");
+        if (userRepository.existsByUserName(user.getUserName())) {
+            throw new RuntimeException("Username " + user.getUserName() + " is already taken.");
+        }
+
+        if(userRepository.existsByEmail(user.getEmail())) {
+            throw new RuntimeException("Email " + user.getEmail() + " is already taken.");
         }
 
         Authorities authority = authoritiesRepository.findById(roleId)
@@ -33,6 +39,10 @@ public class UserServiceImpl implements UserService {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         return userRepository.save(user);
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
     }
 
 
