@@ -1,6 +1,7 @@
 package com.example.BlogApplicationProject.service;
 
 import com.example.BlogApplicationProject.entity.Tag;
+import com.example.BlogApplicationProject.exception.custom.ResourceNotFoundException;
 import com.example.BlogApplicationProject.repository.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -33,6 +34,6 @@ public class TagServiceImpl implements TagService {
 
     public Tag getTagById(int tagId) {
         return tagRepository.findById(tagId)
-                .orElseThrow(() -> new RuntimeException("Tag not found with id " + tagId));
+                .orElseThrow(() -> new ResourceNotFoundException("Tag not found with id " + tagId));
     }
 }

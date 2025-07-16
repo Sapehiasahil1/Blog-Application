@@ -2,6 +2,8 @@ package com.example.BlogApplicationProject.service;
 
 import com.example.BlogApplicationProject.entity.Authorities;
 import com.example.BlogApplicationProject.entity.User;
+import com.example.BlogApplicationProject.exception.custom.DuplicateCredentialException;
+import com.example.BlogApplicationProject.exception.custom.ResourceNotFoundException;
 import com.example.BlogApplicationProject.repository.AuthoritiesRepository;
 import com.example.BlogApplicationProject.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,15 +27,15 @@ public class UserServiceImpl implements UserService {
 
     public User addUser(User user, int roleId) {
         if (userRepository.existsByUserName(user.getUserName())) {
-            throw new RuntimeException("Username " + user.getUserName() + " is already taken.");
+            throw new DuplicateCredentialException("Username " + user.getUserName() + " is already taken.");
         }
 
         if(userRepository.existsByEmail(user.getEmail())) {
-            throw new RuntimeException("Email " + user.getEmail() + " is already taken.");
+            throw new DuplicateCredentialException("Email " + user.getEmail() + " is already taken.");
         }
 
         Authorities authority = authoritiesRepository.findById(roleId)
-                .orElseThrow(() -> new RuntimeException("Role not found with id: " + roleId));
+                .orElseThrow(() -> new ResourceNotFoundException("Role not found with id: " + roleId));
 
         user.setAuthority(authority);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
@@ -48,11 +50,11 @@ public class UserServiceImpl implements UserService {
 
     public User getUserById(int userId) {
         return userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("User not found with id: " + userId));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + userId));
     }
 
     public User getUserByUserName(String username) {
         return userRepository.findByUserName(username)
-                .orElseThrow(() -> new RuntimeException("User not found with username " + username));
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with username " + username));
     }
 }

@@ -3,6 +3,7 @@ package com.example.BlogApplicationProject.service;
 import com.example.BlogApplicationProject.entity.Post;
 import com.example.BlogApplicationProject.entity.Tag;
 import com.example.BlogApplicationProject.entity.User;
+import com.example.BlogApplicationProject.exception.custom.ResourceNotFoundException;
 import com.example.BlogApplicationProject.repository.PostRepository;
 import com.example.BlogApplicationProject.repository.TagRepository;
 import com.example.BlogApplicationProject.repository.UserRepository;
@@ -83,7 +84,7 @@ public class PostServiceImpl implements PostService {
 
     public Post getPostById(int postId) {
         return postRepository.findById(postId)
-                .orElseThrow(() -> new RuntimeException("Post not found with id " + postId));
+                .orElseThrow(() -> new ResourceNotFoundException("Post not found with id " + postId));
     }
 
     public void deletePost(int postId) {
@@ -92,7 +93,7 @@ public class PostServiceImpl implements PostService {
 
     public Post updatePost(Post post, String tags) {
         Post existingPost = postRepository.findById(post.getId())
-                .orElseThrow(() -> new RuntimeException("Post not found with id " + post.getId()));
+                .orElseThrow(() -> new ResourceNotFoundException("Post not found with id " + post.getId()));
 
         Date today = new Date();
         existingPost.setTitle(post.getTitle());
@@ -156,7 +157,7 @@ public class PostServiceImpl implements PostService {
         }
 
         Post currentPost = postRepository.findById(postId)
-                .orElseThrow(() -> new RuntimeException("Post not found with id : " + postId));
+                .orElseThrow(() -> new ResourceNotFoundException("Post not found with id : " + postId));
 
         String postAuthor = currentPost.getAuthor();
 

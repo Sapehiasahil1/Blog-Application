@@ -1,6 +1,7 @@
 package com.example.BlogApplicationProject.service;
 
 import com.example.BlogApplicationProject.entity.Authorities;
+import com.example.BlogApplicationProject.exception.custom.ResourceNotFoundException;
 import com.example.BlogApplicationProject.repository.AuthoritiesRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,7 @@ public class AuthoritiesServiceImpl implements AuthoritiesService {
 
     public Authorities getAuthorityById(int authorityId) {
         return authoritiesRepository.findById(authorityId).orElseThrow(
-                () -> new RuntimeException("Authority not found" + authorityId)
+                () -> new ResourceNotFoundException("Authority not found" + authorityId)
         );
     }
 }

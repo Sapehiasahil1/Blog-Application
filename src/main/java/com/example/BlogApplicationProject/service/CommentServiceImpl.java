@@ -3,6 +3,7 @@ package com.example.BlogApplicationProject.service;
 import com.example.BlogApplicationProject.entity.Comment;
 import com.example.BlogApplicationProject.entity.Post;
 import com.example.BlogApplicationProject.entity.User;
+import com.example.BlogApplicationProject.exception.custom.ResourceNotFoundException;
 import com.example.BlogApplicationProject.repository.CommentRepository;
 import com.example.BlogApplicationProject.repository.PostRepository;
 import com.example.BlogApplicationProject.repository.UserRepository;
@@ -28,7 +29,7 @@ public class CommentServiceImpl implements CommentService {
 
     public Comment addComment(Comment comment, int postId) {
         Post post = postRepository.findById(postId)
-                .orElseThrow(() -> new RuntimeException("Post not found with id " + postId));
+                .orElseThrow(() -> new ResourceNotFoundException("Post not found with id " + postId));
 
         Date today = new Date();
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
@@ -56,7 +57,7 @@ public class CommentServiceImpl implements CommentService {
 
     public Comment getCommentById(int commentId) {
         return commentRepository.findById(commentId)
-                .orElseThrow(() -> new RuntimeException("Comment not found with id " + commentId));
+                .orElseThrow(() -> new ResourceNotFoundException("Comment not found with id " + commentId));
     }
 
     public void deleteCommentById(int commentId) {
@@ -65,7 +66,7 @@ public class CommentServiceImpl implements CommentService {
 
     public Comment editComment(int commentId, Comment comment) {
         Comment existingComment = commentRepository.findById(commentId)
-                .orElseThrow(() -> new RuntimeException("Comment not found with id " + commentId));
+                .orElseThrow(() -> new ResourceNotFoundException("Comment not found with id " + commentId));
 
         existingComment.setComment(comment.getComment());
         existingComment.setUpdatedAt(new Date());

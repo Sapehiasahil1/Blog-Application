@@ -38,7 +38,7 @@ public class SecurityConfiguration {
                 )
                 .exceptionHandling(configurer ->
                         configurer
-                                .accessDeniedPage("/access-denied")
+                                .accessDeniedPage("/error-page")
                 )
                 .formLogin(form -> form
                         .loginPage("/login")
