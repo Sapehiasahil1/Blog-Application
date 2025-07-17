@@ -32,6 +32,16 @@ public class PostServiceImpl implements PostService {
         this.userRepository = userRepository;
     }
 
+    public Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize) {
+        Sort sort = "asc".equalsIgnoreCase(sortDir)
+                ? Sort.by(sortBy).ascending()
+                : Sort.by(sortBy).descending();
+
+        Pageable pageable = PageRequest.of(pageNo, pageSize, sort);
+
+        return postRepository.findAll(pageable);
+    }
+
     public Page<Post> getAllPosts(String sortBy, String sortDir, int pageNo, int pageSize,
                                   List<String> authors, List<Integer> tagIds) {
         Sort sort = "asc".equalsIgnoreCase(sortDir)
@@ -135,6 +145,15 @@ public class PostServiceImpl implements PostService {
         }
 
         return postRepository.findPostsByKeyword(keyword, pageable);
+    }
+
+    public Page<Post> getPosts(String keyword, String sortBy, String sortDir, int pageNo, int pageSize, List<String> author, List<Integer> tagIds) {
+        if(keyword != null) {
+           return searchPostsByKeyword(keyword, sortBy,
+                    sortDir, pageNo, pageSize, author, tagIds);
+        } else {
+            return getAllPosts(sortBy, sortDir, pageNo, pageSize, author, tagIds);
+        }
     }
 
     public List<String> getAllAuthors() {

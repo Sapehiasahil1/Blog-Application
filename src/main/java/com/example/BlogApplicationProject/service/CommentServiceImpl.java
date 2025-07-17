@@ -27,6 +27,10 @@ public class CommentServiceImpl implements CommentService {
         this.userRepository = userRepository;
     }
 
+    public List<Comment> getAllComments() {
+        return commentRepository.findAll();
+    }
+
     public Comment addComment(Comment comment, int postId) {
         Post post = postRepository.findById(postId)
                 .orElseThrow(() -> new ResourceNotFoundException("Post not found with id " + postId));

@@ -1,5 +1,6 @@
 package com.example.BlogApplicationProject.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -22,9 +23,11 @@ public class User {
     @Column(name = "password")
     private String password;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "userPost", cascade = CascadeType.ALL)
     private List<Post> posts;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "userComment", cascade = CascadeType.ALL)
     private List<Comment> comments;
 

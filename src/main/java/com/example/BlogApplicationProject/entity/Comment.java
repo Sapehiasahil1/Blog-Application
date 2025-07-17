@@ -1,5 +1,6 @@
 package com.example.BlogApplicationProject.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.Date;
@@ -28,10 +29,12 @@ public class Comment {
     @Column(name = "updated_at")
     private Date updatedAt;
 
+    @JsonIgnore
     @ManyToOne()
     @JoinColumn(name = "post_id")
     private Post post;
 
+    @JsonIgnore
     @ManyToOne()
     @JoinColumn(name = "commenter_id")
     private User userComment;

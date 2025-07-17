@@ -1,5 +1,6 @@
 package com.example.BlogApplicationProject.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.Date;
@@ -23,6 +24,7 @@ public class Tag {
     @Column(name = "updated_at")
     private Date updatedAt;
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "tags")
     private List<Post> posts;
 

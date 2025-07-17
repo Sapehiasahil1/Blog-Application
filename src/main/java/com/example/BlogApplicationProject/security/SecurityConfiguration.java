@@ -3,6 +3,7 @@ package com.example.BlogApplicationProject.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -26,6 +27,10 @@ public class SecurityConfiguration {
                         .requestMatchers("/register").permitAll()
                         .requestMatchers("/add-comment/*").permitAll()
                         .requestMatchers("/add-user").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/api/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/comments/*").permitAll()
+                        .requestMatchers("/api/tags").permitAll()
+                        .requestMatchers(HttpMethod.POST,"api/user/*").permitAll()
 
                         .requestMatchers("/create-post").hasAnyRole("AUTHOR","ADMIN")
                         .requestMatchers("/posts").hasAnyRole("AUTHOR","ADMIN")
@@ -33,7 +38,12 @@ public class SecurityConfiguration {
                         .requestMatchers("/post-delete/*").hasAnyRole("AUTHOR","ADMIN")
                         .requestMatchers("/delete-comment/**").hasAnyRole("AUTHOR", "ADMIN")
                         .requestMatchers("/edit-comment/*").hasAnyRole("AUTHOR", "ADMIN")
-
+                        .requestMatchers(HttpMethod.POST, "/api/posts/*").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/posts/*").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/posts").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/comments/*").hasAnyRole("AUTHOR", "ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/comments/*").hasAnyRole("AUTHOR","ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/user").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(configurer ->
@@ -49,7 +59,8 @@ public class SecurityConfiguration {
                 )
                 .logout(logout -> logout
                         .logoutSuccessUrl("/")
-                        .permitAll());
+                        .permitAll())
+                .httpBasic(Customizer.withDefaults());
 
         return httpSecurity.build();
     }

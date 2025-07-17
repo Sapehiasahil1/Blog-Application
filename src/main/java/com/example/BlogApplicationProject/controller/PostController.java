@@ -38,13 +38,7 @@ public class PostController {
                            @RequestParam(defaultValue = "0") int pageNo,
                            @RequestParam(defaultValue = "10") int pageSize,
                            Model model) {
-        Page<Post> posts = null;
-        if(keyword != null) {
-            posts = postService.searchPostsByKeyword(keyword, sortBy,
-                    sortDir, pageNo, pageSize, author, tagIds);
-        } else {
-            posts = postService.getAllPosts(sortBy, sortDir, pageNo, pageSize, author, tagIds);
-        }
+        Page<Post> posts = postService.getPosts(keyword, sortBy, sortDir, pageNo, pageSize, author, tagIds);
 
         List<Tag> allTags = tagService.getAllTags();
         List<String> allAuthors = postService.getAllAuthors();

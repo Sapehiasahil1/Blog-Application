@@ -1,5 +1,6 @@
 package com.example.BlogApplicationProject.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -16,6 +17,7 @@ public class Authorities {
     @Column(name = "user_role")
     private String role;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "authority")
     private List<User> userRole;
 
